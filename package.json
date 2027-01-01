@@ -1,0 +1,24 @@
+{
+  "name": "roomwire",
+  "private": true,
+  "version": "0.1.0",
+  "description": "One-link 1:1 video and screen-share calls over WebRTC, with a horizontally scalable signalling server.",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "build": "npm run build -w web && npm run build -w server",
+    "dev": "npm run dev -w server",
+    "test": "npm test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "e2e": "node e2e/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #141c2e;
+  --line: #24304a;
+  --text: #e6ebf5;
+  --muted: #93a0b8;
+  --accent: #14b8a6;
+  --danger: #ef4444;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 0.5rem; }
+.muted { color: var(--muted); }
+.error { color: #fca5a5; }
+button {
+  font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 0.65rem 1.1rem; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button[aria-pressed="true"] { background: #1e293b; border-color: var(--muted); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #042f2e; font-weight: 600; padding: 0.8rem 1.6rem; }
+button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.center {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 1rem; padding: 2rem; max-width: 640px; margin: 0 auto;
+}
+.call { height: 100vh; display: flex; flex-direction: column; padding: 1rem; gap: 0.75rem; }
+.stage { position: relative; flex: 1; background: #000; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+.remote { width: 100%; height: 100%; object-fit: contain; }
+.local {
+  position: absolute; right: 1rem; bottom: 1rem; width: min(28%, 240px); aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 12px; border: 2px solid var(--line); transform: scaleX(-1); background: var(--panel);
+}
+.placeholder { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; text-align: center; }
+.share { display: flex; gap: 0.5rem; width: min(560px, 100%); }
+.share input { flex: 1; font: inherit; padding: 0.6rem; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.status { margin: 0; text-align: center; }
+.controls { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }

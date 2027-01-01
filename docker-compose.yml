@@ -1,0 +1,31 @@
+# Two signalling servers sharing one Redis, to show horizontal scaling locally:
+#   TOKEN_SECRET=$(openssl rand -hex 32) docker compose up --build
+# Open http://localhost:8081, start a call, then open the link with port 8082 in another browser:
+# the two callers sit on different servers and still connect.
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+
+  server-1: &server
+    build: .
+    environment:
+      TOKEN_SECRET: ${TOKEN_SECRET:?set TOKEN_SECRET (32+ characters)}
+      REDIS_URL: redis://redis:6379
+      INSTANCE_ID: s1
+      # Optional TURN relay for strict networks (coturn with use-auth-secret):
+      # TURN_URLS: turn:turn.example.com:3478?transport=udp,turns:turn.example.com:5349
+      # TURN_SECRET: ${TURN_SECRET}
+    ports: ["8081:8080"]
+    depends_on:
+      redis: { condition: service_healthy }
+
+  server-2:
+    <<: *server
+    environment:
+      TOKEN_SECRET: ${TOKEN_SECRET:?set TOKEN_SECRET (32+ characters)}
+      REDIS_URL: redis://redis:6379
+      INSTANCE_ID: s2
+    ports: ["8082:8080"]
