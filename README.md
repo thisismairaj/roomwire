@@ -1,4 +1,10 @@
-# Roomwire
+<p align="center">
+  <img src="docs/logo.svg" width="96" alt="Roomwire logo">
+</p>
+
+<h1 align="center">Roomwire</h1>
+
+<p align="center">One link, one call. WebRTC video and screen sharing with a signalling server that scales across instances.</p>
 
 One link, one call. Roomwire gives two people a video call with screen sharing, straight between their browsers, with no sign-up and no app. The interesting part is the signalling server behind it: it is stateless per instance, so you can run as many copies as you like behind a load balancer and two callers who land on different servers still find each other.
 
